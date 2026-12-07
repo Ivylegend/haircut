@@ -3,15 +3,19 @@ import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
 import { corsOrigins, type Config } from "./config.js";
 import { ApiError } from "./lib/errors.js";
+import { openApiDocument } from "./routes/openapi.js";
+import { v1Routes } from "./routes/v1.js";
+import type { Services } from "./services.js";
 
 export const API_VERSION = "1.0.0";
 
 export interface AppOptions {
   config: Config;
+  services: Services;
   logger?: boolean;
 }
 
-export async function buildApp({ config, logger = true }: AppOptions): Promise<FastifyInstance> {
+export async function buildApp({ config, services, logger = true }: AppOptions): Promise<FastifyInstance> {
   const app = Fastify({
     logger: logger
       ? {
@@ -58,7 +62,16 @@ export async function buildApp({ config, logger = true }: AppOptions): Promise<F
     return reply.status(500).send({ error: "internal", message: "Unexpected server error." });
   });
 
-  app.get("/health", async () => ({ status: "ok", version: API_VERSION, time: new Date().toISOString() }));
+  app.get("/health", async () => ({
+    status: "ok",
+    version: API_VERSION,
+    time: new Date().toISOString(),
+    upstreamCallsLastMinute: services.limiter.used,
+    cacheEntries: services.cache.size,
+  }));
+  app.get("/openapi.json", async () => openApiDocument());
+  app.get("/", async () => ({ name: "Haircut API", version: API_VERSION, docs: "/openapi.json", health: "/health" }));
+  await app.register(v1Routes, { services });
 
   return app;
 }

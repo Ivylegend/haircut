@@ -1,0 +1,20 @@
+{
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "program": "spl-token",
+    "decimals": 5,
+    "supplyRaw": "8799426251292011956",
+    "supply": 87994262512920.11,
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB": {
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+    "program": "spl-token-2022",
+    "decimals": 8,
+    "supplyRaw": "22963264939395",
+    "supply": 229632.64939395,
+    "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+    "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs"
+  }
+}
