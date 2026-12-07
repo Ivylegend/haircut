@@ -152,9 +152,23 @@ export class CoinGeckoData {
     });
   }
 
+  /**
+   * Search results, plus each pool's per-side liquidity from pools/multi with include_composition. A pool's
+   * reserve can be almost all the long-tail side at an inflated price; ranking needs the side a seller receives.
+   * If the composition call fails, `composition` is empty and callers fall back to the reserve.
+   */
   searchPools(query: string) {
-    return this.cache.wrap(`search:${query.toLowerCase()}`, TTL.search, () =>
-      this.cg.get("/onchain/search/pools", SearchPoolsSchema, { query, network: NETWORK, include: "base_token,quote_token" }),
-    );
+    return this.cache.wrap(`search:${query.toLowerCase()}`, TTL.search, async () => {
+      const res = await this.cg.get("/onchain/search/pools", SearchPoolsSchema, { query, network: NETWORK, include: "base_token,quote_token" });
+      const composition = new Map<string, CgPool>();
+      const addrs = res.data.slice(0, 30).map((p) => p.attributes.address);
+      if (addrs.length) {
+        const multi = await this.cg
+          .get(`/onchain/networks/${NETWORK}/pools/multi/${addrs.join(",")}`, PoolListSchema, { include_composition: true })
+          .catch(() => null);
+        for (const p of multi?.data ?? []) composition.set(p.attributes.address, p);
+      }
+      return { ...res, composition };
+    });
   }
 }

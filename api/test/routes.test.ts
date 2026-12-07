@@ -131,27 +131,54 @@ describe("search and wallet", () => {
     expect((await a.inject("/v1/search?q=")).statusCode).toBe(400);
   });
 
-  it("ranks a copycat whose only pool is against another long-tail token below the real token", async () => {
+  describe("ranks copycats below the real token", () => {
     const WSOL = "So11111111111111111111111111111111111111112";
+    const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
     const REAL = "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr";
     const FAKE = "6RLhPtPZGED9sdiwCKzhug6rej2tsL69rcPh4JHKK7cY";
     const OTHER = "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin";
-    const pool = (addr: string, base: string, quote: string, reserve: number) => ({
+    const pool = (addr: string, base: string, quote: string, reserve: number, quoteLiq?: number) => ({
       id: `solana_${addr}`,
       type: "pool",
-      attributes: { address: addr, name: "pool", reserve_in_usd: String(reserve) },
+      attributes: {
+        address: addr,
+        name: "pool",
+        reserve_in_usd: String(reserve),
+        ...(quoteLiq === undefined ? {} : { quote_token_liquidity_usd: String(quoteLiq), base_token_liquidity_usd: String(reserve - quoteLiq) }),
+      },
       relationships: { base_token: { data: { id: `solana_${base}`, type: "token" } }, quote_token: { data: { id: `solana_${quote}`, type: "token" } } },
     });
     const token = (address: string) => ({ id: `solana_${address}`, type: "token", attributes: { address, name: "POPCAT", symbol: "POPCAT" } });
-    const body = {
-      data: [pool("P1", FAKE, OTHER, 212_000_000), pool("P2", REAL, WSOL, 2_500_000)],
-      included: [token(FAKE), token(REAL)],
+    const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+    const search = async (searchPools: unknown[], multiPools: unknown[] | null) => {
+      const fetch: FetchLike = async (url) =>
+        url.includes("/search/pools")
+          ? json({ data: searchPools, included: [token(FAKE), token(REAL)] })
+          : multiPools
+            ? json({ data: multiPools })
+            : new Response("{}", { status: 500 });
+      const a = await makeApp({ fetch });
+      return (await a.inject("/v1/search?q=popcat")).json() as { results: { mint: string; liquidityUsd: number }[] };
     };
-    const fetch: FetchLike = async () => new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
-    const a = await makeApp({ fetch });
-    const res = (await a.inject("/v1/search?q=popcat")).json() as { results: { mint: string; liquidityUsd: number }[] };
-    expect(res.results.map((r) => r.mint)).toEqual([REAL, FAKE]);
-    expect(res.results[1]?.liquidityUsd).toBe(0);
+
+    it("counts only the receivable side of a pool, so an inflated reserve does not rank", async () => {
+      // The live case: a POPCAT/USDC pool reporting $212M, nearly all of it the copycat token.
+      const res = await search(
+        [pool("P1", FAKE, USDC, 212_000_000), pool("P2", REAL, WSOL, 2_500_000)],
+        [pool("P1", FAKE, USDC, 212_000_000, 40), pool("P2", REAL, WSOL, 2_500_000, 1_240_000)],
+      );
+      expect(res.results.map((r) => r.mint)).toEqual([REAL, FAKE]);
+      expect(res.results[0]?.liquidityUsd).toBe(1_240_000);
+      expect(res.results[1]?.liquidityUsd).toBe(40);
+    });
+
+    it("gives no depth to a pool against another long-tail token", async () => {
+      const res = await search([pool("P1", FAKE, OTHER, 212_000_000), pool("P2", REAL, WSOL, 2_500_000)], null);
+      expect(res.results.map((r) => r.mint)).toEqual([REAL, FAKE]);
+      expect(res.results[1]?.liquidityUsd).toBe(0);
+      // Without composition data, half the reserve stands in for the receivable side.
+      expect(res.results[0]?.liquidityUsd).toBe(1_250_000);
+    });
   });
 
   it("assesses holdings and lists SOL as a reference asset", async () => {

@@ -75,17 +75,21 @@ export async function v1Routes(app: FastifyInstance, { services }: { services: S
       if (inc.type === "token" && inc.attributes.address)
         meta.set(inc.attributes.address, { name: inc.attributes.name ?? null, symbol: inc.attributes.symbol ?? null, imageUrl: inc.attributes.image_url ?? null });
     }
-    // Rank by usable depth: only pools whose other side is SOL, liquid-staked SOL or a stablecoin count, the same
-    // rule the model uses. A pool against another long-tail token can report a huge reserve that nobody could sell
-    // into (copycat tokens often look like this), so it lists the token but adds nothing to its liquidity.
+    // Rank by usable depth, the same rule the model uses: only pools whose other side is SOL, liquid-staked SOL or a
+    // stablecoin count, and each counts only the USD on that side, which is what a seller receives. Copycat tokens
+    // often report a huge reserve that is almost all their own token at an inflated price; they list with little
+    // or no depth. Without composition data, half the reserve stands in for the receivable side.
     const liq = new Map<string, number>();
     for (const p of res.value.data) {
       const ids = [p.relationships.base_token?.data?.id, p.relationships.quote_token?.data?.id].map((id) => id?.replace(/^solana_/, "") ?? "");
       const [base, quote] = ids as [string, string];
-      const usable = Boolean(QUOTE_ASSETS[quote]) !== Boolean(QUOTE_ASSETS[base]);
       const target = QUOTE_ASSETS[quote] ? base : QUOTE_ASSETS[base] ? quote : base;
       if (!target || QUOTE_ASSETS[target]) continue;
-      liq.set(target, (liq.get(target) ?? 0) + (usable ? (p.attributes.reserve_in_usd ?? 0) : 0));
+      const usable = Boolean(QUOTE_ASSETS[quote]) !== Boolean(QUOTE_ASSETS[base]);
+      const comp = res.value.composition.get(p.attributes.address);
+      const receivable = QUOTE_ASSETS[quote] ? comp?.attributes.quote_token_liquidity_usd : comp?.attributes.base_token_liquidity_usd;
+      const depth = usable ? (receivable ?? (p.attributes.reserve_in_usd ?? 0) / 2) : 0;
+      liq.set(target, (liq.get(target) ?? 0) + depth);
     }
     const needle = q.toLowerCase();
     const results: SearchResult[] = [...liq.entries()]
