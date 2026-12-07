@@ -1,0 +1,78 @@
+.wrap {
+  position: relative;
+  max-width: 36rem;
+}
+.label {
+  display: block;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  margin-bottom: var(--s-2);
+}
+.input {
+  width: 100%;
+  font: inherit;
+  font-size: var(--t-lg);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  padding: var(--s-2) 0;
+}
+.input::placeholder {
+  color: var(--ink-3);
+}
+.input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--signal-fill);
+}
+.panel {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-top: 0;
+}
+.status {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-top: var(--hairline);
+  cursor: pointer;
+}
+.option:first-child {
+  border-top: 0;
+}
+.option[aria-selected="true"] {
+  background: var(--paper-sunk);
+}
+.optName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.optName strong {
+  font-weight: 600;
+}
+.optLiq {
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+  white-space: nowrap;
+}

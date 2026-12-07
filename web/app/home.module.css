@@ -1,0 +1,77 @@
+.hero {
+  padding-top: var(--s-6);
+}
+.title {
+  font-size: var(--t-hero);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  max-width: 15ch;
+  margin-bottom: var(--s-5);
+}
+.search {
+  margin-top: var(--s-6);
+}
+
+/* Ledger: quoted value at the top, lendable value at the bottom, one line per deduction. */
+.ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 46rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8rem 8rem;
+  gap: var(--s-4);
+  align-items: baseline;
+  padding: var(--s-3) 0;
+  border-bottom: var(--hairline);
+}
+.what {
+  font-weight: 500;
+}
+.why {
+  display: block;
+  font-weight: 400;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  margin-top: 2px;
+  max-width: 30rem;
+}
+.amt,
+.run {
+  text-align: right;
+}
+.amt {
+  font-size: var(--t-sm);
+}
+.total {
+  border-bottom: 0;
+  border-top: 2px solid var(--ink);
+  padding-top: var(--s-4);
+}
+.total .run {
+  font-size: var(--t-2xl);
+  line-height: 1;
+}
+.total .amt {
+  color: var(--ink-2);
+}
+.after {
+  margin-top: var(--s-4);
+}
+.credit {
+  margin-top: var(--s-3);
+}
+
+@media (max-width: 40rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .what {
+    grid-column: 1 / -1;
+  }
+  .amt {
+    text-align: left;
+  }
+}
