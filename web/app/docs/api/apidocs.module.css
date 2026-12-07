@@ -1,0 +1,80 @@
+.facts {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--s-2) var(--s-4);
+  margin: var(--s-6) 0 0;
+  padding: var(--s-4) 0;
+  border-top: var(--hairline);
+  border-bottom: var(--hairline);
+  font-size: var(--t-sm);
+}
+.facts dt {
+  color: var(--ink-2);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.endpoint {
+  font-size: var(--t-lg);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.endpoint code {
+  font-size: 1em;
+}
+.method {
+  display: inline-block;
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  padding: 2px var(--s-2);
+  border: 1px solid var(--ink);
+  vertical-align: middle;
+}
+.pre {
+  margin: var(--s-4) 0;
+  padding: var(--s-4);
+  background: var(--paper-sunk);
+  border-left: 2px solid var(--ink);
+  overflow-x: auto;
+  font-size: var(--t-xs);
+  line-height: 1.6;
+}
+.pre:focus-visible {
+  outline: 2px solid var(--signal-fill);
+  outline-offset: 2px;
+}
+.notes {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  padding-left: var(--s-5);
+}
+.notes li + li {
+  margin-top: var(--s-1);
+}
+.toc {
+  position: sticky;
+  top: var(--s-5);
+}
+.tocTitle {
+  color: var(--ink);
+  font-weight: 500;
+  margin: 0 0 var(--s-2);
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+}
+.toc li + li {
+  margin-top: var(--s-2);
+}
+.toc a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.toc a:hover {
+  text-decoration: underline;
+}

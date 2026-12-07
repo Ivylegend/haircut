@@ -1,8 +1,6 @@
 export type ErrorCode =
   | "invalid_input"
   | "not_found"
-  | "no_pools"
-  | "insufficient_data"
   | "upstream_unavailable"
   | "upstream_rate_limited"
   | "rpc_unavailable"

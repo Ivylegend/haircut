@@ -123,7 +123,7 @@ export function openApiDocument() {
           properties: {
             error: {
               type: "string",
-              enum: ["invalid_input", "not_found", "no_pools", "insufficient_data", "upstream_unavailable", "upstream_rate_limited", "rpc_unavailable", "rate_limited", "internal"],
+              enum: ["invalid_input", "not_found", "upstream_unavailable", "upstream_rate_limited", "rpc_unavailable", "rate_limited", "internal"],
             },
             message: { type: "string" },
             details: {},
