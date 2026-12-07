@@ -1,0 +1,16 @@
+.footer {
+  border-top: 1px solid var(--rule-strong);
+  margin-top: var(--s-9);
+}
+.inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-5) var(--s-7);
+  display: grid;
+  gap: var(--s-3);
+  font-size: var(--t-sm);
+}
+.note {
+  color: var(--ink-2);
+  margin: 0;
+}

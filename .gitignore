@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+.next/
+out/
+*.tsbuildinfo
+coverage/
+
+# env and secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+
+# local
+.DS_Store
+.vercel
+npm-debug.log*
+playwright-report/
+test-results/
+.cache/

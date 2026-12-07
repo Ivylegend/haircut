@@ -1,0 +1,20 @@
+{
+  "name": "haircut",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Collateral risk for long-tail Solana tokens: quoted value versus what a lender can actually recover.",
+  "license": "MIT",
+  "workspaces": ["packages/*", "api", "web"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "concurrently -n api,web -c auto \"npm run dev -w api\" \"npm run dev -w web\"",
+    "build": "npm run build -w api && npm run build -w web",
+    "test": "npm run test -w @haircut/model && npm run test -w api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "5.9.3"
+  }
+}
