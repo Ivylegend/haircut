@@ -151,7 +151,7 @@ describe("search and wallet", () => {
     const a = await makeApp({ fetch });
     const res = (await a.inject("/v1/search?q=popcat")).json() as { results: { mint: string; liquidityUsd: number }[] };
     expect(res.results.map((r) => r.mint)).toEqual([REAL, FAKE]);
-    expect(res.results[1].liquidityUsd).toBe(0);
+    expect(res.results[1]?.liquidityUsd).toBe(0);
   });
 
   it("assesses holdings and lists SOL as a reference asset", async () => {
