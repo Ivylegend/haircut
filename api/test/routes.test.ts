@@ -131,6 +131,29 @@ describe("search and wallet", () => {
     expect((await a.inject("/v1/search?q=")).statusCode).toBe(400);
   });
 
+  it("ranks a copycat whose only pool is against another long-tail token below the real token", async () => {
+    const WSOL = "So11111111111111111111111111111111111111112";
+    const REAL = "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr";
+    const FAKE = "6RLhPtPZGED9sdiwCKzhug6rej2tsL69rcPh4JHKK7cY";
+    const OTHER = "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin";
+    const pool = (addr: string, base: string, quote: string, reserve: number) => ({
+      id: `solana_${addr}`,
+      type: "pool",
+      attributes: { address: addr, name: "pool", reserve_in_usd: String(reserve) },
+      relationships: { base_token: { data: { id: `solana_${base}`, type: "token" } }, quote_token: { data: { id: `solana_${quote}`, type: "token" } } },
+    });
+    const token = (address: string) => ({ id: `solana_${address}`, type: "token", attributes: { address, name: "POPCAT", symbol: "POPCAT" } });
+    const body = {
+      data: [pool("P1", FAKE, OTHER, 212_000_000), pool("P2", REAL, WSOL, 2_500_000)],
+      included: [token(FAKE), token(REAL)],
+    };
+    const fetch: FetchLike = async () => new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+    const a = await makeApp({ fetch });
+    const res = (await a.inject("/v1/search?q=popcat")).json() as { results: { mint: string; liquidityUsd: number }[] };
+    expect(res.results.map((r) => r.mint)).toEqual([REAL, FAKE]);
+    expect(res.results[1].liquidityUsd).toBe(0);
+  });
+
   it("assesses holdings and lists SOL as a reference asset", async () => {
     const a = await makeApp({ holdings: [{ mint: BONK, amount: 1_000_000_000, decimals: 5 }], sol: 2 });
     const w = (await a.inject(`/v1/wallet/${UNKNOWN}`)).json() as WalletReport;

@@ -133,7 +133,7 @@ export function SearchBox({ autoFocus = false }: { autoFocus?: boolean }) {
                     <strong>{r.symbol ?? "Unknown"}</strong>
                     <span className="muted"> {r.name}</span>
                   </span>
-                  <span className={`${styles.optLiq} num`}>{formatUsd(r.liquidityUsd, { compact: true })} in pools</span>
+                  <span className={`${styles.optLiq} num`}>{formatUsd(r.liquidityUsd, { compact: true })} in usable pools</span>
                 </li>
               ))}
             </ul>
