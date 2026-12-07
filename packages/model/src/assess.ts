@@ -6,7 +6,6 @@ import type {
   Confidence,
   ConfidenceReason,
   Factor,
-
   ModelInput,
   Tier,
 } from "./types";

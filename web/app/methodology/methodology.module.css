@@ -1,0 +1,89 @@
+.prose {
+  max-width: 44rem;
+}
+.prose > p:first-child {
+  font-size: var(--t-lg);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.prose h2 {
+  font-size: var(--t-xl);
+  margin-top: var(--s-8);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--rule-strong);
+  scroll-margin-top: var(--s-5);
+}
+.prose h3 {
+  font-size: var(--t-lg);
+  margin-top: var(--s-6);
+}
+.prose p,
+.prose li {
+  max-width: var(--measure);
+}
+.prose ul,
+.prose ol {
+  padding-left: var(--s-5);
+}
+.prose li + li {
+  margin-top: var(--s-2);
+}
+.prose pre {
+  margin: var(--s-4) 0;
+  padding: var(--s-4);
+  background: var(--paper-sunk);
+  border-left: 2px solid var(--ink);
+  overflow-x: auto;
+  font-size: var(--t-sm);
+  line-height: 1.6;
+}
+.prose :not(pre) > code {
+  font-size: 0.88em;
+  background: var(--paper-sunk);
+  padding: 0 0.25em;
+}
+.prose strong {
+  font-weight: 600;
+}
+.prose table {
+  margin: var(--s-4) 0;
+}
+.credit {
+  margin-top: var(--s-8);
+}
+.toc {
+  position: sticky;
+  top: var(--s-5);
+}
+.tocTitle {
+  color: var(--ink);
+  font-weight: 500;
+  margin: 0 0 var(--s-2);
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc li + li {
+  margin-top: var(--s-2);
+}
+.toc a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.toc a:hover {
+  text-decoration: underline;
+}
+.source {
+  margin-top: var(--s-5);
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+@media (max-width: 64rem) {
+  .toc {
+    position: static;
+    border-top: var(--hairline);
+    padding-top: var(--s-4);
+  }
+}
