@@ -1,7 +1,8 @@
 /**
  * Records the demo video from the live app: 1920x1080, captions and a pointer drawn over the page.
  *   npx tsx web/scripts/demo-video.mts [baseUrl] [outFile]
- * Frames come from Chrome's screencast (JPEG, quality 95) and are encoded with ffmpeg (H.264, CRF 16, 30 fps).
+ * Frames come from Chrome's screencast (JPEG, quality 95) and are encoded with ffmpeg (H.264, CRF 16, 30 fps), with the
+ * soundtrack from demo-music.mts mixed in at -16 LUFS.
  * Needs Google Chrome and ffmpeg on the PATH.
  */
 import { execFileSync } from "node:child_process";
@@ -235,7 +236,8 @@ await page.keyboard.type("popcat", { delay: 120 });
 const found = (await (await searchResp).json()) as { results?: { mint: string }[] };
 const best = Math.max(0, (found.results ?? []).findIndex((r) => r.mint === POPCAT));
 await page.locator('[role="option"]').first().waitFor({ timeout: 30_000 });
-await sleep(900);
+await caption(page, null); // keep the result list clear
+await sleep(1400);
 await clickOn(page, `[role="option"] >> nth=${best}`, { ms: 600, pause: 200 });
 await page.waitForURL(/\/t\//, { timeout: 60_000 });
 await page.getByText("Lendable", { exact: true }).first().waitFor({ timeout: 60_000 });
@@ -327,13 +329,19 @@ for (let i = 0; i < frames.length; i++) {
 lines.push(`file '${frames.at(-1)!.file}'`);
 const list = join(work, "list.ffconcat");
 await writeFile(list, lines.join("\n"));
+// Soundtrack composed to the video's length, then faded and brought to about -16 LUFS with a fixed gain and a limiter when muxed.
+const length = frames.at(-1)!.t - frames[0].t + 1;
+const music = join(work, "music.wav");
+execFileSync("npx", ["tsx", join(import.meta.dirname, "demo-music.mts"), length.toFixed(2), music], { stdio: "inherit" });
 execFileSync(
   "ffmpeg",
   [
     "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list,
-    "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
+    "-i", music,
     "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos:in_range=full:out_range=limited,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0xf7f5f0,fps=30,format=yuv420p",
-    "-pix_fmt", "yuv420p", "-color_range", "tv", "-c:a", "aac", "-b:a", "128k", "-shortest",
+    "-pix_fmt", "yuv420p", "-color_range", "tv",
+    "-af", `highpass=f=30,afade=t=in:d=1.2,afade=t=out:st=${(length - 3.5).toFixed(2)}:d=3.5,volume=-2.2dB,alimiter=limit=0.84:level=false`,
+    "-c:a", "aac", "-b:a", "192k", "-shortest",
     "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
     "-movflags", "+faststart", outFile,
