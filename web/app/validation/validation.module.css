@@ -1,0 +1,101 @@
+.meta {
+  font-size: var(--t-sm);
+  margin-top: var(--s-3);
+}
+.headline {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  max-width: 44rem;
+  margin: 0 0 var(--s-4);
+}
+.big {
+  font-size: var(--t-hero);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  flex: none;
+}
+.headlineText {
+  font-size: var(--t-lg);
+  line-height: 1.4;
+}
+.verdict {
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+.h3 {
+  font-size: var(--t-lg);
+  margin: var(--s-6) 0 var(--s-2);
+}
+.details {
+  margin-top: var(--s-5);
+}
+.details summary {
+  cursor: pointer;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  margin-bottom: var(--s-3);
+}
+
+/* Outcome bar: one line, segments labelled directly in the legend below. */
+.bar {
+  margin: var(--s-5) 0 0;
+}
+.barTrack {
+  display: flex;
+  height: 14px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.seg {
+  display: block;
+  min-width: 3px;
+}
+.liquidated {
+  background: var(--safe);
+}
+.untouched {
+  background: var(--safe-wash);
+}
+.breach {
+  background: var(--signal-fill);
+}
+.declined {
+  background: var(--ink-3);
+}
+.legend {
+  list-style: none;
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--s-2);
+  vertical-align: baseline;
+}
+.list {
+  max-width: var(--measure);
+  padding-left: var(--s-5);
+}
+.list li + li {
+  margin-top: var(--s-2);
+}
+.credit {
+  margin-top: var(--s-7);
+}
+@media (max-width: 40rem) {
+  .headline {
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+}
+.cases td {
+  white-space: nowrap;
+}

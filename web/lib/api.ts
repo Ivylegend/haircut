@@ -60,34 +60,44 @@ export interface ValidationCase {
   mint: string;
   symbol: string | null;
   name: string | null;
+  /** The close the model was rebuilt on (YYYY-MM-DD). */
   asOf: string;
   priceAtAsOf: number;
-  /** Model outputs reconstructed at asOf. */
   volBuffer: number;
+  totalHaircut: number;
+  tier: string;
   maxLtv: number;
   liquidationThreshold: number;
-  tier: string;
-  /** Worst close-to-close loss within the liquidation window after any day in the next 30. */
-  worstWindowLoss: number;
-  /** Largest drawdown from asOf over the following 30 days. */
+  /** Largest fall from the asOf close over the next 30 days. */
   drawdown30d: number;
-  /** Whether a loan opened at maxLtv on asOf would have been underwater at the worst point. */
-  underwater: boolean;
-  outcome: "hit" | "miss" | "breach";
-  note: string;
+  triggerDay: number | null;
+  /** Liquidation proceeds divided by the loan. Below 1 means the lender lost money. */
+  recovery: number | null;
+  outcome: "declined" | "untouched" | "liquidated" | "breach";
 }
 
 export interface ValidationReport {
   generatedAt: string;
+  sizeUsd: number;
   method: string[];
   sample: { considered: number; included: number; excluded: { mint: string; symbol: string | null; reason: string }[] };
-  varBacktest: { observations: number; exceedances: number; expected: number; rate: number; kupiecPValue: number | null };
-  crashCases: ValidationCase[];
-  slippageCheck: {
-    trades: number;
-    medianAbsError: number | null;
-    withinFactorTwo: number | null;
-    rows: { symbol: string; tradeUsd: number; observedImpact: number; modelImpact: number }[];
-  } | null;
+  varBacktest: {
+    observations: number;
+    exceedances: number;
+    expected: number;
+    rate: number;
+    kupiecPValue: number | null;
+    perToken: { mint: string; symbol: string | null; observations: number; exceedances: number; firstDay: string; lastDay: string }[];
+  };
+  falls: {
+    episodes: number;
+    loansMade: number;
+    declined: number;
+    untouched: number;
+    liquidated: number;
+    breach: number;
+    breachRate: number | null;
+    cases: ValidationCase[];
+  };
   caveats: string[];
 }
