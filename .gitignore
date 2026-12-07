@@ -21,3 +21,6 @@ npm-debug.log*
 playwright-report/
 test-results/
 .cache/
+
+# Recorded demo video and its frames
+demo/
