@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Haircut</title>
+  <defs>
+    <clipPath id="keep"><polygon points="0,0 8,0 64,56 64,64 0,64"/></clipPath>
+    <clipPath id="cut"><polygon points="8,0 64,0 64,56"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#15140F"/>
+  <circle cx="30" cy="34" r="20" fill="#F7F5F0" clip-path="url(#keep)"/>
+  <g transform="translate(5 -5)">
+    <circle cx="30" cy="34" r="20" fill="#C8402A" clip-path="url(#cut)"/>
+  </g>
+</svg>
