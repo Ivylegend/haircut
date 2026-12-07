@@ -1,0 +1,53 @@
+/* Research-note layout: a reading column and a margin for sidenotes (sources, data age, caveats). */
+.doc {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--s-7) var(--s-5) 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+}
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: var(--s-8);
+  }
+}
+.main {
+  min-width: 0;
+}
+.aside {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+@media (min-width: 64rem) {
+  .aside {
+    border-left: var(--hairline);
+    padding-left: var(--s-5);
+  }
+}
+.section {
+  margin-top: var(--s-8);
+}
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: var(--s-4);
+}
+.sectionHead h2 {
+  font-size: var(--t-xl);
+}
+.lede {
+  font-size: var(--t-lg);
+  line-height: 1.45;
+  color: var(--ink-2);
+  max-width: 34rem;
+}

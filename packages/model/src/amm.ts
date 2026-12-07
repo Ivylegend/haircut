@@ -1,4 +1,4 @@
-import type { PoolDepth, SaleRoute } from "./types.js";
+import type { PoolDepth, SaleRoute } from "./types";
 
 /**
  * Depth used for a pool: the USD value of the side the seller RECEIVES (the quote side).

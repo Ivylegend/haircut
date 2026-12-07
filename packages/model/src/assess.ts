@@ -1,6 +1,6 @@
-import { routeSale, poolDepthUsd } from "./amm.js";
-import { formatPct, formatUsd } from "./format.js";
-import { DEFAULT_PARAMS, type ModelParams } from "./params.js";
+import { routeSale, poolDepthUsd } from "./amm";
+import { formatPct, formatUsd } from "./format";
+import { DEFAULT_PARAMS, type ModelParams } from "./params";
 import type {
   AssessResult,
   Confidence,
@@ -9,8 +9,8 @@ import type {
 
   ModelInput,
   Tier,
-} from "./types.js";
-import { valueAtRisk } from "./volatility.js";
+} from "./types";
+import { valueAtRisk } from "./volatility";
 
 const clamp01 = (x: number) => Math.min(Math.max(x, 0), 1);
 const ramp = (x: number, start: number, full: number) => clamp01((x - start) / (full - start));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPct, formatPrice, formatUsd } from "../src/index.js";
+import { formatPct, formatPrice, formatUsd } from "../src/index";
 
 describe("format", () => {
   it("formats USD", () => {
@@ -8,6 +8,10 @@ describe("format", () => {
     expect(formatUsd(0.5)).toBe("$0.50");
     expect(formatUsd(1_250_000, { compact: true })).toBe("$1.3M");
     expect(formatUsd(999, { compact: true })).toBe("$999");
+    expect(formatUsd(1000, { compact: true })).toBe("$1K");
+    expect(formatUsd(250_000, { compact: true })).toBe("$250K");
+    expect(formatUsd(2_340_000_000, { compact: true })).toBe("$2.3B");
+    expect(formatUsd(-1500, { compact: true })).toBe("-$1.5K");
     expect(formatUsd(Number.NaN)).toBe("n/a");
   });
   it("formats tiny prices with four significant figures", () => {

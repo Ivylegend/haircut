@@ -1,4 +1,4 @@
-import type { ModelInput, PoolDepth } from "../src/index.js";
+import type { ModelInput, PoolDepth } from "../src/index";
 
 export function pool(id: string, depth: number, over: Partial<PoolDepth> = {}): PoolDepth {
   return {

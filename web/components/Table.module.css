@@ -1,0 +1,53 @@
+/* Data tables: fine rules, tabular numerals, no boxes. */
+.wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+.table caption {
+  text-align: left;
+  caption-side: bottom;
+  padding-top: var(--s-3);
+}
+.table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: var(--s-2) var(--s-3) var(--s-2) 0;
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.table td {
+  padding: var(--s-3) var(--s-3) var(--s-3) 0;
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+.table tbody th {
+  border-bottom: var(--hairline);
+  padding: var(--s-3) var(--s-3) var(--s-3) 0;
+  vertical-align: top;
+  white-space: normal;
+}
+.table tr:last-child td,
+.table tbody tr:last-child th {
+  border-bottom: none;
+}
+.r {
+  text-align: right;
+}
+.table th.r {
+  text-align: right;
+}
+@media (max-width: 40rem) {
+  .table thead th {
+    white-space: normal;
+  }
+}
+.table tr > :last-child {
+  padding-right: 0;
+}

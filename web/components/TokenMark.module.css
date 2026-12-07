@@ -1,0 +1,20 @@
+.logo {
+  border-radius: 50%;
+  display: block;
+  flex: none;
+  background: var(--paper-sunk);
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+}
+.mono {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  font-family: var(--font-serif);
+  font-style: italic;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}

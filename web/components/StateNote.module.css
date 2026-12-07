@@ -1,0 +1,22 @@
+.note {
+  border-left: 2px solid var(--ink);
+  padding: var(--s-2) 0 var(--s-2) var(--s-5);
+  margin: var(--s-6) 0;
+  max-width: var(--measure);
+}
+.risk {
+  border-left-color: var(--signal-fill);
+}
+.title {
+  font-size: var(--t-xl);
+  margin-bottom: var(--s-3);
+}
+.body {
+  color: var(--ink-2);
+}
+.body p:last-child {
+  margin-bottom: 0;
+}
+.action {
+  margin-top: var(--s-4);
+}

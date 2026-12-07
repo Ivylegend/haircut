@@ -2,7 +2,7 @@
  * The public API contract (v1), shared by /api and /web. Types only, no runtime code.
  * docs/api and the OpenAPI document describe the same shapes.
  */
-import type { Assessment, ModelInput, ReferencePrice } from "./types.js";
+import type { Assessment, ModelInput, ReferencePrice } from "./types";
 
 export const API_VERSION = "1";
 

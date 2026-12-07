@@ -10,8 +10,8 @@ import {
   ltvFor,
   tierFor,
   type Assessment,
-} from "../src/index.js";
-import { alternatingCloses, baseInput, pool } from "./fixtures.js";
+} from "../src/index";
+import { alternatingCloses, baseInput, pool } from "./fixtures";
 
 function ok(r: ReturnType<typeof assess>): Assessment {
   if (!r.ok) throw new Error(r.message);

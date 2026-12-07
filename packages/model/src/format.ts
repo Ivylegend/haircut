@@ -4,14 +4,13 @@ export function formatUsd(v: number, opts: { compact?: boolean } = {}): string {
   if (!Number.isFinite(v)) return "n/a";
   const abs = Math.abs(v);
   if (opts.compact && abs >= 1000) {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      notation: "compact",
-      maximumFractionDigits: abs >= 1e9 ? 2 : 1,
-    }).format(v);
+    // Hand-rolled so server and browser render identical text (Intl compact output varies by runtime).
+    const [div, unit] = abs >= 1e9 ? [1e9, "B"] : abs >= 1e6 ? [1e6, "M"] : [1e3, "K"];
+    const n = abs / div;
+    const text = (n >= 100 ? n.toFixed(0) : n.toFixed(1)).replace(/\.0$/, "");
+    return `${v < 0 ? "-" : ""}$${text}${unit}`;
   }
-  const digits = abs >= 100 ? 0 : abs >= 1 ? 2 : 2;
+  const digits = abs >= 100 ? 0 : 2;
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",

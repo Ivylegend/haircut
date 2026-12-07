@@ -1,0 +1,19 @@
+.label {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  margin-bottom: var(--s-5);
+}
+.block {
+  background: var(--paper-sunk);
+  margin-bottom: var(--s-3);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.rule {
+  border-top: var(--hairline);
+  margin: var(--s-6) 0;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}

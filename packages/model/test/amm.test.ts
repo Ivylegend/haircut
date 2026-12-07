@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cpmmPriceImpact, cpmmProceeds, geometricSizes, proceedsCurve, routeSale } from "../src/index.js";
-import { pool } from "./fixtures.js";
+import { cpmmPriceImpact, cpmmProceeds, geometricSizes, proceedsCurve, routeSale } from "../src/index";
+import { pool } from "./fixtures";
 
 describe("cpmmProceeds", () => {
   it("matches V*s/(V+s) by hand: V=100k, s=10k gives 9,090.91", () => {

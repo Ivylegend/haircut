@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cornishFisherZ, logReturns, moments, stdev, valueAtRisk } from "../src/index.js";
-import { alternatingCloses } from "./fixtures.js";
+import { cornishFisherZ, logReturns, moments, stdev, valueAtRisk } from "../src/index";
+import { alternatingCloses } from "./fixtures";
 
 const opts = { lookbackDays: 30, minReturns: 14, horizonDays: 1, z: 2.3263, zCap: 4.5 };
 
