@@ -11,8 +11,8 @@ The inputs are live CoinGecko onchain data (pool depth, fees, locked liquidity, 
 
 Built for the CoinGecko × Superteam Long Tail hackathon, Trading and Financial Markets track.
 
-- **Live app:** _link added after deployment_
-- **Risk feed API:** `https://haircut-api.hosting.cmsa.ng` ([docs](https://haircut-api.hosting.cmsa.ng/openapi.json))
+- **Live app:** https://haircut-liart.vercel.app
+- **Risk feed API:** `https://haircut-api.189.105.50.11.sslip.io` ([docs](https://haircut-api.189.105.50.11.sslip.io/openapi.json))
 - **Methodology:** [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
 - **Demo script:** [docs/DEMO.md](docs/DEMO.md)
 
@@ -136,14 +136,14 @@ No key is needed. Each IP may make 60 requests a minute. Every response carries 
 
 ```bash
 # One token at one size
-curl "https://haircut-api.hosting.cmsa.ng/v1/risk/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?size=50000"
+curl "https://haircut-api.189.105.50.11.sslip.io/v1/risk/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?size=50000"
 
 # Up to 20 at once
-curl -X POST "https://haircut-api.hosting.cmsa.ng/v1/risk/batch" -H "content-type: application/json" \
+curl -X POST "https://haircut-api.189.105.50.11.sslip.io/v1/risk/batch" -H "content-type: application/json" \
   -d '{"items":[{"mint":"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263","size":10000}]}'
 
 # A wallet's borrowing power
-curl "https://haircut-api.hosting.cmsa.ng/v1/wallet/{owner}"
+curl "https://haircut-api.189.105.50.11.sslip.io/v1/wallet/{owner}"
 ```
 
 Other routes:

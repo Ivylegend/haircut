@@ -1,6 +1,12 @@
 # Deploying the Haircut API to Dokploy
 
-The API (`/api`) runs as a Docker container on Dokploy at `https://haircut-api.hosting.cmsa.ng`.
+The API (`/api`) runs as a Docker container on Dokploy at `https://haircut-api.189.105.50.11.sslip.io`.
+[sslip.io](https://sslip.io) resolves that name to the server's IP with no DNS record, and Traefik gets a
+Let's Encrypt certificate for it. The service also has `haircut-api.hosting.cmsa.ng` attached, which
+starts working once the `A` record below exists; switch `NEXT_PUBLIC_API_URL` to it then.
+
+The live service uses Dokploy's plain **Git** provider with `https://github.com/Ivylegend/haircut.git`
+(branch `main`, build path `/`), because the GitHub app did not list the repository.
 The web app (`/web`) runs on Vercel and is covered at the end.
 
 Secrets are set in Dokploy's environment settings only. They never go in the repository.
@@ -72,10 +78,10 @@ from the **Deployments** tab into the GitHub repo under **Settings → Webhooks*
 ## 6. Verify
 
 ```bash
-curl -s https://haircut-api.hosting.cmsa.ng/health
-curl -s "https://haircut-api.hosting.cmsa.ng/v1/risk/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?size=10000" | head -c 600
+curl -s https://haircut-api.189.105.50.11.sslip.io/health
+curl -s "https://haircut-api.189.105.50.11.sslip.io/v1/risk/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?size=10000" | head -c 600
 # CORS: should echo your Vercel origin back
-curl -s -o /dev/null -D - -H "Origin: https://<your-vercel-domain>" https://haircut-api.hosting.cmsa.ng/health | grep -i access-control-allow-origin
+curl -s -o /dev/null -D - -H "Origin: https://<your-vercel-domain>" https://haircut-api.189.105.50.11.sslip.io/health | grep -i access-control-allow-origin
 ```
 
 The container also has a Docker `HEALTHCHECK` against `/health`; Dokploy shows it as healthy once it
@@ -86,6 +92,6 @@ passes.
 1. In Vercel, **Add New → Project**, import the `haircut` GitHub repository.
 2. **Root Directory:** `web`. Framework preset: Next.js (detected). Leave build and install
    commands at their defaults; Vercel installs the npm workspace from the repository root.
-3. **Environment Variables:** `NEXT_PUBLIC_API_URL=https://haircut-api.hosting.cmsa.ng`
+3. **Environment Variables:** `NEXT_PUBLIC_API_URL=https://haircut-api.189.105.50.11.sslip.io`
    (public, not a secret; it is compiled into the browser bundle).
 4. Deploy. Then add the production Vercel origin to `CORS_ORIGINS` in Dokploy and redeploy the API.

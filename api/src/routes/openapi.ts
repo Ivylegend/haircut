@@ -29,7 +29,7 @@ export function openApiDocument() {
         "Collateral risk for Solana tokens: quoted value versus realizable value, the haircut and its factors, recommended max LTV and liquidation threshold. Market and onchain data from CoinGecko; mint state from Solana RPC. Every response carries asOf timestamps and sources. Breaking changes ship under a new path prefix (/v2); fields may be added to v1 without notice.",
       license: { name: "MIT" },
     },
-    servers: [{ url: "https://haircut-api.hosting.cmsa.ng" }, { url: "http://localhost:4000" }],
+    servers: [{ url: "https://haircut-api.189.105.50.11.sslip.io" }, { url: "http://localhost:4000" }],
     paths: {
       "/v1/risk/{mint}": {
         get: {
