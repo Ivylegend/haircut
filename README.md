@@ -30,6 +30,9 @@ Built for the CoinGecko × Superteam Long Tail hackathon, Trading and Financial 
   - Max LTV, liquidation threshold, tier A to E and confidence.
   - Every pool used and every pool left out, with the reason.
   - Data age, and the authorities read from Solana.
+  - **Crash simulator:** pick a bad day, a crash or a collapse, or set the price fall and liquidity withdrawal yourself. It shows what happens to a loan at Haircut's terms next to a flat 75% loan on the quoted price: liquidated or not, what the lender recovers, and what it loses.
+  - **Share:** every token link unfurls as a card with its own figures (quoted, lendable, tier, max LTV), and there is a Share on X button.
+- **Solana Action and Blink** (`/api/actions/t/{mint}`): the same assessment as a Blink. Signing records it onchain as a Memo, a timestamped record of the terms a lender relied on. `/actions.json` maps token pages to it.
 - **Wallet** (`/wallet`):
   - Connect a wallet (read-only, never asks for a signature) or paste any address.
   - Each holding shows its headline value against its lendable value, plus total borrowing power.
@@ -97,7 +100,11 @@ Data is attributed wherever it appears: in every footer, and next to every table
   - `getAccountInfo` (jsonParsed) on every mint gives the live mint authority, freeze authority, supply, decimals and token program, for both SPL Token and Token-2022. These feed the authorities factor directly.
   - `getTokenAccountsByOwner` (both token programs) and `getBalance` read a wallet's holdings.
   - `getTokenLargestAccounts` is used when the RPC allows it. The public endpoint usually refuses it, and the report notes that.
-- **Wallet connection** through the Solana wallet adapter, discovering installed wallets with the Wallet Standard (Phantom, Solflare, Backpack and others). The connection is read-only: Haircut uses only the public key and never requests a signature or a transaction.
+- **Wallet connection** through the Solana wallet adapter, discovering installed wallets with the Wallet Standard (Phantom, Solflare, Backpack and others). The connection is read-only: the wallet page uses only the public key and never requests a signature or a transaction.
+- **Solana Action (Blink)** at `/api/actions/t/{mint}?size={usd}`, following the Actions spec (CORS headers, `X-Action-Version`, `X-Blockchain-Ids`, and `/actions.json` rules for token pages):
+  - `GET` describes the assessment: title, figures, an icon (the token's share card) and buttons to record it at this size or another.
+  - `POST` takes the signer's `account` and returns an unsigned transaction with one instruction: an SPL Memo, signed by that account, holding the assessment as `haircut:v1 mint=... size=... lendable=... ltv=... tier=... at=...`. No funds move; the cost is the network fee.
+  - The "Open as a Blink" button on each token page opens it in [dial.to](https://dial.to).
 
 ## The model in brief
 

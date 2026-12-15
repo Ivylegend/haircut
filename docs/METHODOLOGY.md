@@ -199,6 +199,28 @@ The model gives no assessment, and says why, when:
 
 A wallet lists these holdings with the reason instead of hiding them.
 
+## Crash simulator
+
+The token page's **If the price crashes** panel asks what a fast crash does to two loans on the same position: one at Haircut's max LTV and liquidation threshold, and one at flat terms against the quoted price (75% LTV, 85% threshold). The flat terms are an illustration of lending at face value, not any protocol's settings. The code is [`stress.ts`](../packages/model/src/stress.ts).
+
+A scenario has two numbers: how far the price falls, *d*, and the share of the remaining liquidity that providers withdraw, *w*.
+
+- **Pools shrink with the price.** When other sellers push a constant-product pool's price down by *d*, both reserves fall in USD by √(1 − *d*), because the receivable side is √(*k* · price). Withdrawals then remove *w* of what is left. Each pool's depth becomes *V* · √(1 − *d*) · (1 − *w*).
+- **The fall is a gap.** It happens before a liquidator can act, so the whole position is sold at the new price into the stressed pools, with the same optimal routing as Factor 1. This is the case the one-day buffer is meant to cover, and the worst one for the lender.
+- **Liquidation.** A loan is liquidated when loan ÷ (quoted value × (1 − *d*)) reaches its threshold. The liquidator keeps the 5% bonus; the lender recovers the rest of the sale proceeds, up to the loan. Anything short is the lender's loss.
+
+The presets are a bad day (−25% price, −20% liquidity), a crash (−50%, −50%) and a collapse (−80%, −80%). The simulator does not change the haircut: it shows how the recommended terms hold up when the model's assumptions are broken on purpose.
+
+## Recording an assessment on Solana
+
+Each token has a [Solana Action](https://solana.com/docs/advanced/actions) at `/api/actions/t/{mint}?size={usd}`, mapped from token pages by `/actions.json`, so a Blink client can unfurl a shared link. Its transaction holds one instruction, a Memo signed by the user's wallet, carrying the assessment in a fixed format:
+
+```
+haircut:v1 mint=... sym=POPCAT size=50000 quoted=50000 sale=47772 lendable=22500 ltv=0.4500 lt=0.5720 tier=C conf=high at=2026-12-15T08:11:20Z
+```
+
+It moves no funds; the cost is the network fee. A lender can point to the memo as a timestamped record of the terms it relied on. [`memo.ts`](../packages/model/src/memo.ts) writes and parses the format.
+
 ## Validation
 
 [`api/scripts/validate.mts`](../api/scripts/validate.mts) back-tests the model against each token's own daily history from CoinGecko. The [validation page](/validation) shows the current results and the full method. At the last run:
@@ -213,7 +235,7 @@ Historical pool depth is not available, so past assessments use today's slippage
 ## Limits
 
 - **Parameters are judgment calls.** Penalty sizes, tier bands and caps were set by reasoning about what each risk could cost a lender. They were not fitted to data, and they are not tuned to the validation results.
-- **Liquidity is measured now.** In a crash, other holders sell at the same time and liquidity providers withdraw. The model does not simulate either, so slippage at the worst moment can be larger than shown.
+- **Liquidity is measured now.** In a crash, other holders sell at the same time and liquidity providers withdraw. The haircut does not include either, so slippage at the worst moment can be larger than shown. The crash simulator lets you see how much.
 - **One position at a time.** A wallet's holdings are each assessed at their own size, as if each were the only collateral being sold. Selling several at once into shared SOL and stablecoin pools would do somewhat worse.
 - **One-day liquidation window.** A slower liquidation needs a bigger buffer: roughly √h times larger for a window of h days.
 - **Daily data.** Moves within the day are not seen, and days with no trades are missing from the daily series.
@@ -222,3 +244,4 @@ Historical pool depth is not available, so past assessments use today's slippage
 ## Changes
 
 - **7 Dec 2026, v1:** first published version.
+- **15 Dec 2026:** added the crash simulator and the onchain assessment record. The haircut itself is unchanged.
