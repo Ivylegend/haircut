@@ -7,10 +7,11 @@ import s from "./token.module.css";
 
 /**
  * Share the current view: a post on X (the link unfurls as the token's share card), the link itself, and the same
- * assessment as a Solana Action, opened in a Blink client.
+ * assessment as a Solana Action link for a Blink client.
  */
 export function ShareBar({ mint, size, symbol, a }: { mint: string; size: number; symbol: string; a: Assessment | null }) {
   const [copied, setCopied] = useState(false);
+  const [actionCopied, setActionCopied] = useState(false);
   const pageUrl = () => `${window.location.origin}/t/${mint}?size=${Math.round(size)}`;
 
   const shareOnX = () => {
@@ -31,9 +32,16 @@ export function ShareBar({ mint, size, symbol, a }: { mint: string; size: number
     }
   };
 
-  const blink = () => {
-    const action = `${window.location.origin}/api/actions/t/${mint}?size=${Math.round(size)}`;
-    window.open(`https://dial.to/?action=${encodeURIComponent(`solana-action:${action}`)}`, "_blank", "noopener,noreferrer");
+  /** The Action as a solana-action: URL, which any Blink client (wallet extensions, blink viewers) can open. */
+  const copyAction = async () => {
+    const action = `solana-action:${window.location.origin}/api/actions/t/${mint}?size=${Math.round(size)}`;
+    try {
+      await navigator.clipboard.writeText(action);
+      setActionCopied(true);
+      setTimeout(() => setActionCopied(false), 2000);
+    } catch {
+      window.prompt("Copy this Solana Action link", action);
+    }
   };
 
   return (
@@ -44,8 +52,8 @@ export function ShareBar({ mint, size, symbol, a }: { mint: string; size: number
       <button type="button" className={s.preset} onClick={copy} aria-live="polite">
         {copied ? "Link copied" : "Copy link"}
       </button>
-      <button type="button" className={s.preset} onClick={blink} title="Open this assessment as a Solana Action in a Blink client">
-        Open as a Blink
+      <button type="button" className={s.preset} onClick={copyAction} title="Copy this assessment as a Solana Action link for a Blink client">
+        {actionCopied ? "Action link copied" : "Copy Blink link"}
       </button>
     </div>
   );

@@ -9,6 +9,7 @@ import doc from "@/components/Doc.module.css";
 import table from "@/components/Table.module.css";
 import { relativeAge, useNow } from "@/lib/useNow";
 import { ProceedsChart } from "./ProceedsChart";
+import { RecordOnSolana } from "./RecordOnSolana";
 import { ShareBar } from "./ShareBar";
 import { SizeControl } from "./SizeControl";
 import { StressPanel } from "./StressPanel";
@@ -94,6 +95,13 @@ export function TokenView({ report }: { report: RiskReport }) {
                 <h2 id="stress-h">If the price crashes</h2>
               </div>
               <StressPanel pools={report.input.pools} a={a} />
+            </section>
+
+            <section className={doc.section} aria-labelledby="record-h">
+              <div className={doc.sectionHead}>
+                <h2 id="record-h">Record on Solana</h2>
+              </div>
+              <RecordOnSolana mint={report.mint} size={size} />
             </section>
 
             <section className={doc.section} aria-labelledby="pools-h">

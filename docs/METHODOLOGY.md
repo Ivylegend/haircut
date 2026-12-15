@@ -219,7 +219,7 @@ Each token has a [Solana Action](https://solana.com/docs/advanced/actions) at `/
 haircut:v1 mint=... sym=POPCAT size=50000 quoted=50000 sale=47772 lendable=22500 ltv=0.4500 lt=0.5720 tier=C conf=high at=2026-12-15T08:11:20Z
 ```
 
-It moves no funds; the cost is the network fee. A lender can point to the memo as a timestamped record of the terms it relied on. [`memo.ts`](../packages/model/src/memo.ts) writes and parses the format.
+The token page's **Record on Solana** section runs the same Action with a connected wallet. It moves no funds; the cost is the network fee. A lender can point to the memo as a timestamped record of the terms it relied on. [`memo.ts`](../packages/model/src/memo.ts) writes and parses the format.
 
 ## Validation
 

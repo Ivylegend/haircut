@@ -13,7 +13,7 @@ import s from "./wallet.module.css";
 
 const ADDRESS = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 // Only used by the adapter for signing, which this page never asks for. Holdings are read by the Haircut API.
-const ENDPOINT = "https://api.mainnet-beta.solana.com";
+export const ENDPOINT = "https://api.mainnet-beta.solana.com";
 
 /** Wallet adapters are discovered through the Wallet Standard, so no adapter list is bundled. */
 export function WalletClient({ initialAddress }: { initialAddress: string | null }) {
@@ -61,7 +61,7 @@ function WalletInner({ initialAddress }: { initialAddress: string | null }) {
           <h2 id="connect-title" className={s.entryTitle}>
             Connect a wallet
           </h2>
-          <p className={s.entryNote}>Read-only. Haircut asks for your address and never requests a signature.</p>
+          <p className={s.entryNote}>Read-only. This page asks for your address and never requests a signature.</p>
           {connected && connectedAddress ? (
             <div className={s.connected}>
               <p>
@@ -105,7 +105,10 @@ function WalletInner({ initialAddress }: { initialAddress: string | null }) {
   );
 }
 
-function WalletList() {
+/** Installed wallets, discovered through the Wallet Standard. Picking one connects it. */
+export function WalletList({
+  emptyNote = "No Solana wallet extension was found in this browser. Install one such as Phantom, Solflare or Backpack, or paste an address instead.",
+}: { emptyNote?: string } = {}) {
   const { wallets, select, connect, wallet, connecting } = useWallet();
   const [error, setError] = useState<string | null>(null);
   const [wanted, setWanted] = useState(false);
@@ -123,10 +126,7 @@ function WalletList() {
 
   if (available.length === 0) {
     return (
-      <p className={s.entryNote}>
-        No Solana wallet extension was found in this browser. Install one such as Phantom, Solflare or Backpack, or paste an address
-        instead.
-      </p>
+      <p className={s.entryNote}>{emptyNote}</p>
     );
   }
   return (
