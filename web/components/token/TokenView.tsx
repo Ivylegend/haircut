@@ -9,7 +9,9 @@ import doc from "@/components/Doc.module.css";
 import table from "@/components/Table.module.css";
 import { relativeAge, useNow } from "@/lib/useNow";
 import { ProceedsChart } from "./ProceedsChart";
+import { ShareBar } from "./ShareBar";
 import { SizeControl } from "./SizeControl";
+import { StressPanel } from "./StressPanel";
 import s from "./token.module.css";
 
 const TIER_TEXT: Record<string, string> = {
@@ -55,6 +57,7 @@ export function TokenView({ report }: { report: RiskReport }) {
             </span>
           </p>
         </div>
+        <ShareBar mint={report.mint} size={size} symbol={symbol} a={a} />
       </header>
 
       {!a ? (
@@ -84,6 +87,13 @@ export function TokenView({ report }: { report: RiskReport }) {
                 <h2 id="factors-h">What drives the haircut</h2>
               </div>
               <FactorTable a={a} />
+            </section>
+
+            <section className={doc.section} aria-labelledby="stress-h">
+              <div className={doc.sectionHead}>
+                <h2 id="stress-h">If the price crashes</h2>
+              </div>
+              <StressPanel pools={report.input.pools} a={a} />
             </section>
 
             <section className={doc.section} aria-labelledby="pools-h">

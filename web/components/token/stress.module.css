@@ -1,0 +1,39 @@
+.panel {
+  display: grid;
+  gap: var(--s-4);
+}
+.sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-5);
+}
+.slider {
+  display: grid;
+  gap: var(--s-1);
+}
+.sliderLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.sliderLabel .num {
+  color: var(--ink);
+}
+.summary {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--t-xl);
+  line-height: 1.2;
+  max-width: 34rem;
+}
+.context {
+  margin: 0;
+  font-size: var(--t-sm);
+  max-width: var(--measure);
+}
+@media (max-width: 40rem) {
+  .sliders {
+    grid-template-columns: 1fr;
+  }
+}
