@@ -45,7 +45,10 @@ export function ShareBar({ mint, size, symbol, a }: { mint: string; size: number
   };
 
   return (
-    <div className={st.bar} role="group" aria-label="Share this assessment">
+    <div className={st.bar} role="group" aria-label="Share or record this assessment">
+      <a href="#record" className={`${s.preset} ${st.record}`}>
+        Record on Solana
+      </a>
       <button type="button" className={s.preset} onClick={shareOnX}>
         Share on X
       </button>

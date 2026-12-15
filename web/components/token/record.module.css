@@ -1,0 +1,84 @@
+/* The one action on the page that writes something, so it gets its own frame. */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-3) var(--s-5);
+  align-items: center;
+  margin: var(--s-6) 0;
+  padding: var(--s-5);
+  background: var(--paper-sunk);
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--signal-fill);
+  scroll-margin-top: var(--s-5);
+}
+.text {
+  min-width: 0;
+}
+.title {
+  font-size: var(--t-lg);
+  margin: 0;
+}
+.note {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  max-width: 34rem;
+}
+.actions {
+  display: grid;
+  justify-items: end;
+  gap: var(--s-2);
+}
+.primary {
+  font: inherit;
+  font-size: var(--t-md);
+  font-weight: 500;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  padding: var(--s-3) var(--s-5);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.primary:hover:not(:disabled) {
+  background: var(--signal-fill);
+  border-color: var(--signal-fill);
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.meta {
+  margin: 0;
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+}
+.link {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.wallets,
+.status {
+  grid-column: 1 / -1;
+}
+.status:empty {
+  display: none;
+}
+.status p {
+  margin: 0;
+  font-size: var(--t-sm);
+}
+@media (max-width: 40rem) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    justify-items: start;
+  }
+}

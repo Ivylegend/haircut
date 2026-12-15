@@ -11,3 +11,14 @@
     width: 100%;
   }
 }
+.record {
+  text-decoration: none;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.record:hover {
+  background: var(--signal-fill);
+  border-color: var(--signal-fill);
+  color: var(--paper);
+}

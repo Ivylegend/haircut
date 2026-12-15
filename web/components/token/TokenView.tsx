@@ -69,6 +69,7 @@ export function TokenView({ report }: { report: RiskReport }) {
             <Hero a={a} />
             <SizeControl value={size} onChange={onSize} />
             <Terms a={a} />
+            <RecordOnSolana mint={report.mint} size={size} />
 
             <section className={doc.section} aria-labelledby="curve-h">
               <div className={doc.sectionHead}>
@@ -96,13 +97,6 @@ export function TokenView({ report }: { report: RiskReport }) {
                 <CoinGeckoCredit onchain />
               </div>
               <StressPanel pools={report.input.pools} a={a} />
-            </section>
-
-            <section className={doc.section} aria-labelledby="record-h">
-              <div className={doc.sectionHead}>
-                <h2 id="record-h">Record on Solana</h2>
-              </div>
-              <RecordOnSolana mint={report.mint} size={size} />
             </section>
 
             <section className={doc.section} aria-labelledby="pools-h">
