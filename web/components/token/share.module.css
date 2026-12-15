@@ -1,0 +1,13 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-left: auto;
+  align-self: flex-end;
+}
+@media (max-width: 40rem) {
+  .bar {
+    margin-left: 0;
+    width: 100%;
+  }
+}

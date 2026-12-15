@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Serif, Inter_Tight, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const serif = Instrument_Serif({
@@ -20,6 +21,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Haircut: what Solana collateral is really worth", template: "%s | Haircut" },
   description:
     "Haircut shows what a position in a thin Solana token could actually be sold for, and turns it into a recommended borrowing limit.",
