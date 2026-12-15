@@ -18,9 +18,9 @@ Built for the CoinGecko × Superteam Long Tail hackathon, Trading and Financial 
 
 | Token page | Worked example on the home page |
 | --- | --- |
-| ![Token page: quoted $50,000 against lendable $32,500 for POPCAT](docs/screenshots/1-token-page.png) | ![Home page ledger walking $50,000 of BONK down to $22,500 lendable](docs/screenshots/2-home-worked-example.png) |
-| **Watchlist** | **Validation** |
-| ![Watchlist ranked by haircut](docs/screenshots/3-watchlist.png) | ![Validation: 3 of 227 loans lost money across 229 falls](docs/screenshots/4-validation.png) |
+| ![Token page: POPCAT quoted at $50,000 against $22,500 lendable, tier C](docs/screenshots/1-token-page.png) | ![Home page ledger walking $50,000 of BONK down to $22,500 lendable](docs/screenshots/2-home-worked-example.png) |
+| **Crash simulator** | **Validation** |
+| ![Crash simulator: in a 50% crash with half the liquidity gone, a flat 75% loan loses about $15,000 and Haircut's terms about $200](docs/screenshots/3-crash-simulator.png) | ![Validation: 3 of 227 loans lost money across 229 falls](docs/screenshots/4-validation.png) |
 
 ## What it does
 
@@ -169,7 +169,7 @@ Each risk report includes the exact model input, so a client can recompute any o
 - **Liquidity in a crash.** Liquidity is measured now. In a crash it thins out as others sell, so slippage at the worst moment can be larger.
 - **Wallet assessment.** Holdings are assessed one at a time, and only the 12 largest per request.
 - **Holder data.** It counts pool vaults and exchange wallets, which can overstate concentration.
-- **Public RPC.** The public Solana RPC is rate-limited and refuses `getTokenLargestAccounts`. Set `SOLANA_RPC_URL` to a private endpoint for heavier use.
+- **Public RPC.** The public Solana RPC is rate-limited and refuses `getTokenLargestAccounts`. The deployed API uses a private endpoint; set `SOLANA_RPC_URL` in `api/.env` to do the same locally.
 - **Parameters.** Penalty sizes and tier bands are judgment calls, documented in [`params.ts`](packages/model/src/params.ts). They are not fitted to data.
 
 ## Project layout

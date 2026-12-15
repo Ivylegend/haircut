@@ -1,22 +1,31 @@
 # Demo video script (under 3 minutes)
 
-Record at 1440 × 900 in a browser with a Solana wallet extension installed, so the Connect list is populated. Use the live app.
+The recorded video follows this script. It is captioned and has an original soundtrack. Re-record it from the live site with:
 
-Numbers change with the market, so read them from the screen rather than from this script. The figures in brackets are what the app showed on 7 Dec 2026.
+```bash
+npx tsx web/scripts/demo-video.mts
+```
 
-| Time | Screen | Say |
+It writes `demo/haircut-demo.mp4` (1920 × 1080, H.264, 30 fps, about -16 LUFS). Numbers change with the market, so the captions avoid quoting live figures; read them from the screen.
+
+| Time | Screen | Caption |
 | --- | --- | --- |
-| 0:00–0:20 | Home page, headline in view | "Lending protocols value collateral at its quoted price. For long-tail Solana tokens that price is not what a lender gets back when they have to sell. Haircut measures the gap, using live CoinGecko onchain data and reads from Solana." |
-| 0:20–0:45 | Scroll to **Worked example, live** | "Here is $50,000 of BONK, live. Selling it now across every usable pool loses about [$7,000] to slippage. The volatility buffer covers how far it can fall during a liquidation. Concentration, and a margin for the liquidator. Tier C caps it at 45%, so a lender should lend [$22,500], not $50,000. Every line is a formula in the methodology." |
-| 0:45–1:20 | Type "popcat" in search, open the token page | "Any Solana token. The hero is quoted against lendable." Drag the **size slider** from $10K to $1M. "Watch the haircut grow with size: deeper pools carry big positions, thin ones don't." Point to the proceeds chart. "The curve is what a sale returns; the dashed line is the most you could borrow." Scroll to the factor table. "Each factor shows its share of the haircut." Point to the margin. "Mint and freeze authority are read from Solana, and the data age is shown. Pools paired with other long-tail tokens are left out, with the reason." |
-| 1:20–1:45 | Open **Wallet**, click your wallet in the list | "Connect a wallet. Read-only, no signature. Each holding gets a headline and a lendable value, adding up to borrowing power. SOL and stablecoins are shown at face value. Anything the model can't assess is listed with the reason, not hidden." |
-| 1:45–2:05 | Open **API**, then run the risk curl in a terminal | "Everything is also a risk feed: one call returns the assessment, every source and its timestamp, and the exact model input, so a protocol can recompute any size itself." |
-| 2:05–2:40 | Open **Validation** | "Does it protect a lender? We replayed every fall of 40% or more in 29 tokens' histories, including LIBRA and MELANIA. [3] of [227] loans opened at our max LTV lost money. We also show where it is weak: the one-day volatility buffer is exceeded on [1.75%] of days against 1% expected, and we say so." |
-| 2:40–2:55 | Open **Methodology** | "Every formula, default and limit is documented, and every number on screen comes from one of them." |
-| 2:55–3:00 | Footer, CoinGecko credit | "Haircut. Data provided by CoinGecko." |
+| 0:00–0:05 | Title card | Haircut: what a long-tail Solana token is really worth as collateral. |
+| 0:05–0:10 | Home page headline | A quoted price is not what a lender gets back. |
+| 0:10–0:20 | **Worked example, live** | $50,000 of BONK, priced live: slippage, a volatility buffer, concentration and a liquidator margin, each a formula from the methodology. |
+| 0:20–0:30 | Search "popcat", open the real token | Search any Solana token. Results rank by usable depth, so copycats with inflated pools fall to the bottom. |
+| 0:30–0:45 | Token page, size presets | Quoted against lendable value; bigger positions sell deeper into the pools, so the haircut grows. |
+| 0:45–0:55 | Proceeds curve, factor table | The proceeds curve and every factor's share of the haircut. |
+| 0:55–1:10 | **If the price crashes** | Collapse, then Crash: a flat 75% loan on the quoted price loses money where Haircut's terms barely do. |
+| 1:10–1:15 | **Record on Solana** | Sign a memo with your wallet that records the assessment onchain; the same Solana Action works in any Blink client. |
+| 1:15–1:25 | Margin, share bar | Mint and freeze authority read from Solana; every link unfurls as a card with the token's figures. |
+| 1:25–1:35 | Watchlist | Long-tail tokens and tokenized stocks, ranked by haircut. |
+| 1:35–1:40 | Wallet | A wallet's real borrowing power, read-only. |
+| 1:40–1:47 | API docs | The same numbers as a JSON risk feed. |
+| 1:47–1:57 | Validation | Back-tested on 229 crashes: 3 of 227 loans lost money; the one-day buffer's misses are published too. |
+| 1:57–2:02 | Methodology | Every formula, default and limit is documented. Scores are Haircut's, not CoinGecko's. |
+| 2:02–2:07 | Closing card | Live link, repository, "Data provided by CoinGecko". |
 
-## Before recording
+## To show a real signature
 
-- Open the home page and the watchlist once, so the caches are warm and nothing shows a loading state on camera.
-- Have the curl from `/docs/api` ready in a terminal.
-- Hide bookmarks and extensions other than the wallet.
+The recorder runs headless with no wallet. To show the memo being signed, record a short clip yourself on a token page: connect your wallet under **Record on Solana**, press **Sign and record**, approve in the wallet, and open the Solscan link. It costs only the network fee (about 0.000005 SOL).

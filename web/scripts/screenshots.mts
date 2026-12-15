@@ -23,7 +23,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, de
 for (const s of shots) {
   await page.goto(base + s.path, { waitUntil: "networkidle", timeout: 120_000 });
   await page.waitForSelector(s.waitFor, { timeout: 120_000 });
-  if (s.scrollTo) await page.locator(s.scrollTo).evaluate((el) => el.scrollIntoView({ block: "start" }));
+  if (s.scrollTo) await page.locator(s.scrollTo).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 48));
   await page.waitForTimeout(800);
   await page.screenshot({ path: join(out, s.file) });
   console.log("saved", s.file);

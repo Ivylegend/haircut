@@ -258,10 +258,27 @@ await sleep(3800);
 await caption(page, "Every factor shows its share", "Slippage, volatility, concentration, authorities and price dispersion.");
 await scrollToEl(page, "#factors-h", 80, 1300);
 await sleep(3800);
+
+// 4b. Crash simulator.
+await caption(page, "Stress-test the loan", "Crash the price and pull liquidity. Compare Haircut's terms with a flat 75% loan on the quoted price.");
+await scrollToEl(page, "#stress-h", 70, 1400);
+await sleep(2600);
+await clickOn(page, 'button:has-text("Collapse")', { ms: 800, pause: 2600 });
+await clickOn(page, 'button:has-text("Crash")', { ms: 600, pause: 3000 });
+
+// 4c. Record on Solana.
+await caption(page, "Record it on Solana", "Sign a memo with your wallet: the assessment, timestamped onchain. Also a Solana Action for any Blink client.");
+await scrollToEl(page, "#record-h", 160, 1200);
+await sleep(4200);
+
+// 4d. Solana reads and sharing.
 await caption(page, "Read live from Solana", "Mint and freeze authority come from Solana RPC; data age and sources are always shown.");
 await demo(page, "scrollTo", 0, 1300);
 await pointAt(page, 'h2:has-text("Read from Solana")', 900);
-await sleep(3600);
+await sleep(3200);
+await caption(page, "Share any assessment", "Every token link unfurls as a card with its own figures.");
+await pointAt(page, 'button:has-text("Share on X")', 800);
+await sleep(2800);
 
 // 5. Watchlist.
 await caption(page, "The watchlist", "Long-tail tokens and tokenized stocks, ranked by haircut.");
