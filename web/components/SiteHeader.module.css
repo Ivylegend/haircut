@@ -35,6 +35,37 @@
   color: var(--ink);
   text-decoration: underline;
 }
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+.theme {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.theme:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+/* Show the icon of the theme you would switch to. */
+.sun {
+  display: none;
+}
+:global(:root[data-theme="dark"]) .sun {
+  display: block;
+}
+:global(:root[data-theme="dark"]) .moon {
+  display: none;
+}
 @media (max-width: 40rem) {
   .inner {
     padding: var(--s-3) var(--s-4);

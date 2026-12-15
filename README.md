@@ -41,6 +41,7 @@ Built for the CoinGecko × Superteam Long Tail hackathon, Trading and Financial 
 - **Risk feed API**: the same numbers as JSON, documented at `/docs/api`.
 - **Validation** (`/validation`): a back-test against each token's own price history, with the misses shown.
 - **Methodology** (`/methodology`): every formula, default and limit, rendered from [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+- **Light and dark themes:** follows the system setting, with a toggle in the header that remembers your choice.
 
 ## Quick start
 

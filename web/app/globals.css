@@ -45,6 +45,46 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Dark theme: the same warm palette at night. Text colours keep at least 4.5:1 on both paper tones. */
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17150f;
+  --paper-sunk: #211e17;
+  --ink: #ece6d8; /* 14.7:1 on paper */
+  --ink-2: #bbb3a2; /* 8.8:1 */
+  --ink-3: #948c7c; /* 5.5:1 */
+  --rule: #3a362d;
+  --rule-strong: #ece6d8;
+  --signal: #f08466; /* 7.1:1 */
+  --signal-fill: #e0603f;
+  --signal-wash: #3b2219;
+  --safe: #8ec3ab; /* 9.2:1 */
+  --safe-wash: #1d2e27;
+  --focus: #ece6d8;
+}
+/* Without JavaScript, follow the system setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #17150f;
+    --paper-sunk: #211e17;
+    --ink: #ece6d8;
+    --ink-2: #bbb3a2;
+    --ink-3: #948c7c;
+    --rule: #3a362d;
+    --rule-strong: #ece6d8;
+    --signal: #f08466;
+    --signal-fill: #e0603f;
+    --signal-wash: #3b2219;
+    --safe: #8ec3ab;
+    --safe-wash: #1d2e27;
+    --focus: #ece6d8;
+  }
+}
+
 *,
 *::before,
 *::after {

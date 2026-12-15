@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styles from "./SiteHeader.module.css";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
   { href: "/watchlist", label: "Watchlist" },
@@ -16,15 +17,18 @@ export function SiteHeader() {
         <Link href="/" className={styles.mark} aria-label="Haircut, home">
           Haircut
         </Link>
-        <nav aria-label="Main">
-          <ul className={styles.nav}>
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className={styles.right}>
+          <nav aria-label="Main">
+            <ul className={styles.nav}>
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
