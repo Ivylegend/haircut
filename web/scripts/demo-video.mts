@@ -4,6 +4,10 @@
  * Frames come from Chrome's screencast (JPEG, quality 95) and are encoded with ffmpeg (H.264, CRF 16, 30 fps), with the
  * soundtrack from demo-music.mts mixed in at -16 LUFS.
  * Needs Google Chrome and ffmpeg on the PATH.
+ *
+ * Optional inserts after the "Record it on Solana" scene, for a real signature that a headless browser cannot make:
+ *   CLIP=path/to/screen-recording.mov   a recording of signing in a wallet (CLIP_TRIM=start:end in seconds, CLIP_SPEED=1.5)
+ *   STILL=path/to/solscan.png           the confirmed transaction, held for STILL_SECONDS (default 5)
  */
 import { execFileSync } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
@@ -271,6 +275,9 @@ await caption(page, "Record it on Solana", "Sign a memo with your wallet: the as
 await scrollToEl(page, "#record-h", 160, 1200);
 await sleep(4200);
 
+// Inserts (CLIP, STILL) are spliced in here, at this point in the frame timeline.
+const insertAtT = Date.now() / 1000; // screencast frame timestamps are epoch seconds too
+
 // 4d. Solana reads and sharing.
 await caption(page, "Read live from Solana", "Mint and freeze authority come from Solana RPC; data age and sources are always shown.");
 await demo(page, "scrollTo", 0, 1300);
@@ -321,6 +328,10 @@ await clickOn(page, 'header a[href="/methodology"]', { ms: 800, pause: 300 });
 await page.waitForURL(/\/methodology/);
 await sleep(3800);
 
+// 9b. Dark theme.
+await caption(page, "Light or dark", "The whole app has a dark theme; the header toggle remembers your choice.");
+await clickOn(page, 'button[aria-label="Switch between light and dark theme"]', { ms: 700, pause: 2600 });
+
 // Outro.
 await caption(page, null);
 await demo(page, "pointer", -100, -100, 0);
@@ -332,6 +343,26 @@ await demo(page, "card", "Haircut", "Know what collateral is really worth.", [
 await sleep(5000);
 
 await cdp.send("Page.stopScreencast");
+
+/** A caption alone on a transparent 1920x1080 frame, in the same style as the recorded ones, for the inserts. */
+async function captionPng(file: string, title: string, sub: string) {
+  await page.evaluate(() => {
+    document.body.style.visibility = "hidden";
+    document.documentElement.style.background = "transparent";
+    document.body.style.background = "transparent";
+  });
+  await demo(page, "card", null);
+  await demo(page, "pointer", -100, -100, 0);
+  await caption(page, title, sub);
+  await sleep(600);
+  await page.screenshot({ path: file, omitBackground: true });
+}
+const CLIP = process.env.CLIP ? resolve(process.env.CLIP) : null;
+const STILL = process.env.STILL ? resolve(process.env.STILL) : null;
+const capClip = join(work, "cap-clip.png");
+const capStill = join(work, "cap-still.png");
+if (CLIP) await captionPng(capClip, "Signed with a real wallet", "Connect, press Sign and record, and approve the memo in the wallet. No funds move.");
+if (STILL) await captionPng(capStill, "Recorded on Solana mainnet", "Solscan: success, finalized. Instruction 3 is the assessment memo; the wallet added its own fee and safety checks.");
 const seconds = (Date.now() - t0) / 1000;
 await sleep(500);
 await browser.close();
@@ -346,23 +377,74 @@ for (let i = 0; i < frames.length; i++) {
 lines.push(`file '${frames.at(-1)!.file}'`);
 const list = join(work, "list.ffconcat");
 await writeFile(list, lines.join("\n"));
-// Soundtrack composed to the video's length, then faded and brought to about -16 LUFS with a fixed gain and a limiter when muxed.
-const length = frames.at(-1)!.t - frames[0].t + 1;
+
+const ff = (args: string[]) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...args], { stdio: "inherit" });
+const duration = (f: string) =>
+  Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString().trim());
+const NORM = "fps=30,format=yuv420p,setsar=1";
+const X264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_range", "tv"];
+/** Fits a picture inside 1760x990 on the page colour, so a screen recording reads as an inset. */
+const INSET = "scale=1760:990:force_original_aspect_ratio=decrease:flags=lanczos,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0xefebe2";
+
+// 1. The recorded browser session, silent.
+const main = join(work, "main.mp4");
+ff([
+  "-f", "concat", "-safe", "0", "-i", list,
+  "-vf", `scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos:in_range=full:out_range=limited,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0xf7f5f0,${NORM}`,
+  ...X264, main,
+]);
+
+// 2. Inserts, each 1920x1080 at 30 fps with its caption burned in.
+const inserts: string[] = [];
+if (CLIP) {
+  const [from, to] = (process.env.CLIP_TRIM ?? "").split(":").map(Number);
+  const speed = Number(process.env.CLIP_SPEED ?? 1) || 1;
+  const out = join(work, "clip.mp4");
+  ff([
+    ...(Number.isFinite(from) && from! > 0 ? ["-ss", String(from)] : []),
+    ...(Number.isFinite(to) && to! > 0 ? ["-to", String(to)] : []),
+    "-i", CLIP, "-i", capClip,
+    "-filter_complex", `[0:v]setpts=PTS/${speed},${INSET},${NORM}[v];[v][1:v]overlay=0:0,${NORM}[o]`,
+    "-map", "[o]", "-an", ...X264, out,
+  ]);
+  inserts.push(out);
+}
+if (STILL) {
+  const out = join(work, "still.mp4");
+  const secs = Number(process.env.STILL_SECONDS ?? 5) || 5;
+  ff([
+    "-loop", "1", "-framerate", "30", "-t", String(secs), "-i", STILL, "-i", capStill,
+    "-filter_complex", `[0:v]${INSET},${NORM}[v];[v][1:v]overlay=0:0,${NORM}[o]`,
+    "-map", "[o]", "-an", ...X264, out,
+  ]);
+  inserts.push(out);
+}
+
+// 3. Splice the inserts in after the "Record it on Solana" scene.
+let video = main;
+if (inserts.length) {
+  const cut = Math.max(0, insertAtT - frames[0].t);
+  video = join(work, "spliced.mp4");
+  const ins = inserts.flatMap((f) => ["-i", f]);
+  const labels = inserts.map((_, i) => `[${i + 1}:v]`).join("");
+  ff([
+    "-i", main, ...ins,
+    "-filter_complex",
+    `[0:v]trim=0:${cut.toFixed(3)},setpts=PTS-STARTPTS[a];[0:v]trim=${cut.toFixed(3)},setpts=PTS-STARTPTS[b];[a]${labels}[b]concat=n=${inserts.length + 2}:v=1:a=0[v]`,
+    "-map", "[v]", ...X264, video,
+  ]);
+}
+
+// 4. Soundtrack composed to the final length, faded and brought to about -16 LUFS with a fixed gain and a limiter.
+const length = duration(video);
 const music = join(work, "music.wav");
 execFileSync("npx", ["tsx", join(import.meta.dirname, "demo-music.mts"), length.toFixed(2), music], { stdio: "inherit" });
-execFileSync(
-  "ffmpeg",
-  [
-    "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list,
-    "-i", music,
-    "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos:in_range=full:out_range=limited,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0xf7f5f0,fps=30,format=yuv420p",
-    "-pix_fmt", "yuv420p", "-color_range", "tv",
-    "-af", `highpass=f=30,afade=t=in:d=1.2,afade=t=out:st=${(length - 3.5).toFixed(2)}:d=3.5,volume=-2.2dB,alimiter=limit=0.84:level=false`,
-    "-c:a", "aac", "-b:a", "192k", "-shortest",
-    "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high",
-    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-    "-movflags", "+faststart", outFile,
-  ],
-  { stdio: "inherit" },
-);
-console.log(`recorded ${frames.length} frames over ${seconds.toFixed(1)} s -> ${outFile}`);
+ff([
+  "-i", video, "-i", music,
+  "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+  "-af", `highpass=f=30,afade=t=in:d=1.2,afade=t=out:st=${(length - 3.5).toFixed(2)}:d=3.5,volume=-2.2dB,alimiter=limit=0.84:level=false`,
+  "-c:a", "aac", "-b:a", "192k", "-shortest",
+  "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+  "-movflags", "+faststart", outFile,
+]);
+console.log(`recorded ${frames.length} frames over ${seconds.toFixed(1)} s, ${inserts.length} insert(s), ${length.toFixed(1)} s in all -> ${outFile}`);
