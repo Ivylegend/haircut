@@ -14,7 +14,7 @@ await mkdir(out, { recursive: true });
 const shots: { file: string; path: string; waitFor: string; scrollTo?: string }[] = [
   { file: "1-token-page.png", path: "/t/7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr?size=50000", waitFor: "text=Lendable" },
   { file: "2-home-worked-example.png", path: "/", waitFor: "text=Room for the liquidator", scrollTo: "#example-title" },
-  { file: "3-watchlist.png", path: "/watchlist?size=50000", waitFor: "text=Pool depth" },
+  { file: "3-crash-simulator.png", path: "/t/7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr?size=50000", waitFor: "text=If the price crashes", scrollTo: "#stress-h" },
   { file: "4-validation.png", path: "/validation", waitFor: "text=Volatility buffer, day by day" },
 ];
 

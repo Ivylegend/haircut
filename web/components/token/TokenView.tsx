@@ -93,6 +93,7 @@ export function TokenView({ report }: { report: RiskReport }) {
             <section className={doc.section} aria-labelledby="stress-h">
               <div className={doc.sectionHead}>
                 <h2 id="stress-h">If the price crashes</h2>
+                <CoinGeckoCredit onchain />
               </div>
               <StressPanel pools={report.input.pools} a={a} />
             </section>
